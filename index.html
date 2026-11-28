@@ -439,11 +439,13 @@ async function load(){
     db.from("wallfit_codes").select("id,code,code_hint,label,plan,status,max_devices,expires_at,created_at").order("created_at",{ascending:false}),
     db.from("wallfit_activations").select("code_id,install_id,last_seen"),
     db.from("bgx_catalog").select("*").order("sort"),
-    db.from("bgx_sections").select("*").order("sort")
+    db.from("bgx_sections").select("*").order("sort"),
+    db.rpc("owner_repixels_pcs"),
+    db.rpc("owner_repixels_codes")
   ]);
   if(r[0].error||r[1].error){$("view").innerHTML=`<div class="empty">تعذّر تحميل البيانات. سجّل الخروج ثم ادخل من جديد.</div>`;return}
   D={apps:r[0].data,devices:r[1].data,reasons:r[2].data||[],usage:r[3].data||[],events:r[4].data||[],errors:{},
-     accounts:r[6].data||[],services:r[7].data||[],live:(r[8].data||[])[0]||null,storaCos:r[9].data||[],storaCodes:r[10].data||[],cpCodes:r[11].data||[],cpActs:r[12].data||[],bgxPcs:r[13].data||[],bgxCodes:r[14].data||[],bgxActs:r[15].data||[],bgxCat:r[16].data||[],bgxSecs:r[17].data||[]};
+     accounts:r[6].data||[],services:r[7].data||[],live:(r[8].data||[])[0]||null,storaCos:r[9].data||[],storaCodes:r[10].data||[],cpCodes:r[11].data||[],cpActs:r[12].data||[],bgxPcs:r[13].data||[],bgxCodes:r[14].data||[],bgxActs:r[15].data||[],bgxCat:r[16].data||[],bgxSecs:r[17].data||[],rpxPcs:r[18].data||[],rpxCodes:r[19].data||[]};
   (r[5].data||[]).forEach(e=>{if(!D.errors[e.install_id])D.errors[e.install_id]=e});
   route();
 }
@@ -553,7 +555,7 @@ function viewApp(id){
   const accPanel=`<div class="panel sec"><div class="ph"><h3>الحسابات والبريد المرتبط</h3><button class="btn sm" id="addAcc">إضافة حساب</button></div>
     <p class="sub">أين سجّلت هذا البرنامج وبأي بريد. لا تُحفظ هنا كلمات مرور.</p>
     ${accs.length?`<div class="accs">${accs.map(x=>`<button class="acc" data-acc="${x.id}"><div class="r"><b>${esc(x.service)}</b><span class="muted" style="font-size:12px">${esc(x.role||"")}</span></div><span class="ltr" style="font-size:13.5px;text-align:start">${esc(x.email||"-")}</span><span class="faint" style="font-size:12px">${esc(x.note||"")}</span></button>`).join("")}</div>`:`<span class="muted">لا حسابات مسجّلة بعد.</span>`}</div>`;
-  const coPanel=id=="stora"?storaPanel():id=="coachpad"?coachpadPanel():id=="wallfit"?bgxPanel()+galPanel():"";
+  const coPanel=id=="stora"?storaPanel():id=="coachpad"?coachpadPanel():id=="wallfit"?bgxPanel()+galPanel():id=="repixels"?rpxPanel():"";
   if(!a.online)return head+coPanel+accPanel;
   const bgx=id=="wallfit";       // BGX: its PCs are in «المستخدمون وتراخيصهم» (one card per PC), not listed twice
   const days=dailyActive(list.map(d=>d.install_id)),todayN=days.at(-1).n;
@@ -633,6 +635,7 @@ function bgxPanel(){
 function openKey(pc){
   const f=$("keyForm");f.reset();$("kErr").textContent="";
   $("keyDlg").dataset.pc=pc?.pc||"";
+  $("keyDlg").dataset.app="wallfit";
   $("keyTitle").textContent=pc?"رمز تفعيل لهذا الجهاز":"رمز تفعيل جديد";
   $("keyFor").textContent=pc?`للجهاز ${pc.label||pc.machine||""} — يظهر في بطاقته.`:"غير مرتبط بجهاز: يفعّله المشتري على جهازه.";
   $("kLabel").value=pc?(pc.label||pc.machine||""):"";$("kMax").value="1";
@@ -643,8 +646,11 @@ $("keyForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const days=$("kDays").value.trim(),max=Number($("kMax").value)||1;
   if(days&&!(Number(days)>=1)){$("kErr").textContent="عدد الأيام غير صحيح.";return}
-  const pc=$("keyDlg").dataset.pc||null;
-  const {data,error}=pc
+  const pc=$("keyDlg").dataset.pc||null,rpx=$("keyDlg").dataset.app=="repixels";
+  const {data,error}=rpx
+    ?(pc?await db.rpc("owner_repixels_code_for",{p_pc:pc,p_label:$("kLabel").value.trim(),p_days:days?Math.round(Number(days)):null,p_max:max})
+        :await db.rpc("owner_repixels_create",{p_label:$("kLabel").value.trim(),p_max:max,p_expires:days?new Date(Date.now()+Number(days)*DAY).toISOString():null}))
+    :pc
     ?await db.rpc("owner_bgx_code_for",{p_pc:pc,p_label:$("kLabel").value.trim(),p_days:days?Math.round(Number(days)):null,p_max:max})
     :await db.rpc("owner_wallfit_create",{p_label:$("kLabel").value.trim(),p_max:max,p_expires:days?new Date(Date.now()+Number(days)*DAY).toISOString():null,p_plan:"lifetime"});
   if(error){$("kErr").textContent="لم تتم العملية: "+error.message;return}
@@ -669,6 +675,82 @@ $("view").addEventListener("click",async e=>{
   if(act=="copy"){try{await navigator.clipboard.writeText(c.dataset.code);c.textContent="✓";setTimeout(()=>c.textContent="نسخ",1200)}catch{prompt("انسخ الرمز",c.dataset.code)}return}
   if(act=="stop"||act=="resume")await rpc("owner_wallfit_set",{p_id:id,p_status:act=="stop"?"revoked":"active"});
   if(act=="del"){if(!confirm("حذف الرمز نهائياً؟ الأجهزة التي فعّلته ترجع لحالتها قبل الرمز."))return;await rpc("owner_wallfit_delete",{p_id:id})}
+});
+
+// ---------- RePixels (Windows): every PC by its PC code, its licence, and codes ----------
+// The PC code is what the window shows in Settings (start of the hardware id). Changes reach the PC
+// the next time RePixels opens or checks (at least every 7 days).
+let rpxQ="";
+const rpxOf=pc=>(D.rpxPcs||[]).find(x=>x.pc==pc);
+const rpxNorm=s=>(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+function rpxLic(p){
+  if(p.license=="blocked")return {k:"blocked",t:"موقوف"};
+  const now=Date.now(),code=(p.codes||[]).find(c=>c.status=="active"&&(!c.expires_at||new Date(c.expires_at)>now));
+  if(code)return {k:"pro",t:code.expires_at?`مفعّل · باقي ${daysAr(Math.ceil((new Date(code.expires_at)-now)/DAY))}`:"مفعّل · دائم"};
+  if(p.license=="permanent")return {k:"pro",t:"مفعّل · دائم"};
+  const left=Math.max(0,5-(p.free_used||0));
+  return left>0?{k:"trial",t:`مجاني · باقي ${fmt(left)} من 5`}:{k:"free",t:"انتهت المجانية"};
+}
+function rpxKeyRow(c,pc){const on=c.status=="active";return `<div class="krow ${on?"":"off"}">
+  <div style="min-width:0"><b>${esc(c.label||"بدون اسم")}</b>
+  <div class="faint" style="font-size:12px">${c.expires_at?`ينتهي ${date(c.expires_at)}`:"دائم"} · الأجهزة ${fmt(c.used)} من ${fmt(c.max)}${on?"":" · موقوف"}</div></div>
+  ${c.code?`<span class="code"><b>${esc(c.code)}</b><button data-rpxc="copy" data-code="${esc(c.code)}">نسخ</button></span>`:`<span class="faint ltr" style="font-size:12px">••••${esc(c.hint||"")}</span>`}
+  <span style="display:flex;gap:6px"><button class="btn sm ${on?"danger":""}" data-rpxc="${on?"stop":"resume"}" data-id="${c.id}">${on?"إيقاف":"تشغيل"}</button>${pc?`<button class="btn sm" data-rpxc="unlink" data-id="${c.id}" data-pc="${esc(pc)}" title="يفك الرمز عن هذا الجهاز فقط">فك</button>`:""}<button class="btn sm" data-rpxc="del" data-id="${c.id}">حذف</button></span></div>`}
+function rpxCards(){
+  const q=rpxNorm(rpxQ),pcs=(D.rpxPcs||[]).filter(p=>!q||rpxNorm(p.pc_code).includes(q)||rpxNorm(p.machine).includes(q)||rpxNorm(p.note).includes(q));
+  if(!pcs.length)return `<span class="muted">${q?"لا يوجد جهاز بهذا الرقم.":"لم يفتح أحد RePixels بعد."}</span>`;
+  return `<div class="pcs">${pcs.map(p=>{const l=rpxLic(p);return `<div class="pc">
+    <div class="r"><div><b class="ltr">${esc(p.machine||"PC")}</b><div class="faint ltr" style="font-size:13px;letter-spacing:.5px">${esc(p.pc_code||"—")} <button class="btn sm" style="padding:2px 8px;min-height:0" data-rpxc="copy" data-code="${esc(p.pc_code||"")}">نسخ</button></div></div><span class="lic ${l.k}">${esc(l.t)}</span></div>
+    <span class="muted" style="font-size:12.5px">أول تشغيل ${date(p.first_seen)} · آخر ظهور ${ago(p.last_seen)} · الصور المجانية المستخدمة ${fmt(p.free_used||0)} من 5${p.installs>1?` · ثُبّت ${fmt(p.installs)} مرات`:""}${p.note?` · ${esc(p.note)}`:""}</span>
+    ${(p.codes||[]).length?`<div class="keys">${p.codes.map(c=>rpxKeyRow(c,p.pc)).join("")}</div>`:""}
+    <div class="acts2">
+      <button class="btn sm primary" data-rpx="key" data-pc="${esc(p.pc)}">تفعيل بكود…</button>
+      <button class="btn sm" data-rpx="permanent" data-pc="${esc(p.pc)}">دائم</button>
+      <button class="btn sm" data-rpx="auto" data-pc="${esc(p.pc)}" title="يرجع لقاعدة 5 صور مجانية ثم كود">تلقائي</button>
+      <button class="btn sm" data-rpx="reset" data-pc="${esc(p.pc)}">تصفير المجانية</button>
+      <button class="btn sm" data-rpx="note" data-pc="${esc(p.pc)}">ملاحظة</button>
+      ${p.license=="blocked"?`<button class="btn sm" data-rpx="auto" data-pc="${esc(p.pc)}">رفع الإيقاف</button>`:`<button class="btn sm danger" data-rpx="blocked" data-pc="${esc(p.pc)}">إيقاف</button>`}
+    </div></div>`}).join("")}</div>`;
+}
+function rpxPanel(){
+  const pcs=D.rpxPcs||[],n={pro:0,trial:0,free:0,blocked:0};pcs.forEach(p=>n[rpxLic(p).k]++);
+  const linked=new Set(pcs.flatMap(p=>(p.codes||[]).map(c=>c.id)));
+  const loose=(D.rpxCodes||[]).filter(c=>!linked.has(c.id)).map(c=>({...c,max:c.max_devices,used:Number(c.devices)||0}));
+  return `<div class="panel sec"><div class="ph"><h3>الأجهزة وتراخيصها</h3><span class="muted" style="font-size:13px">${fmt(pcs.length)} جهاز</span></div>
+  <p class="sub">بطاقة لكل جهاز حسب «رقم الجهاز» اللي يظهر في إعدادات البرنامج (حتى لو أعاد التثبيت). كل جهاز يأخذ 5 صور مجانية ثم يحتاج تفعيل. «تفعيل بكود» يفعّل الجهاز مباشرة بدون ما يكتب شي. التغيير يوصل للجهاز لما يفتح البرنامج.</p>
+  <div class="sum" style="margin:0"><div><span class="lic pro">مفعّل</span><b>${n.pro}</b></div><div><span class="lic trial">مجاني</span><b>${n.trial}</b></div><div><span class="lic free">انتهت المجانية</span><b>${n.free}</b></div>${n.blocked?`<div><span class="lic blocked">موقوف</span><b>${n.blocked}</b></div>`:""}</div>
+  <input id="rpxQ" class="ltr" placeholder="ابحث برقم الجهاز مثل ED32-A042 أو اسمه" value="${esc(rpxQ)}" style="margin:12px 0;width:100%;max-width:420px">
+  <div id="rpxList">${rpxCards()}</div>
+  <div class="galh" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">أكواد غير مرتبطة بجهاز <button class="btn sm" id="rpxNew">كود جديد بدون جهاز…</button></div>
+  <p class="sub" style="margin:4px 0 8px">كود يكتبه الشخص في البرنامج بنفسه، وبعدها يظهر في بطاقة جهازه.</p>
+  ${loose.length?`<div class="keys">${loose.map(c=>rpxKeyRow(c,null)).join("")}</div>`:`<span class="muted">لا شيء.</span>`}</div>`;
+}
+function rpxKey(p){
+  const f=$("keyForm");f.reset();$("kErr").textContent="";
+  $("keyDlg").dataset.pc=p?.pc||"";$("keyDlg").dataset.app="repixels";
+  $("keyTitle").textContent=p?"تفعيل RePixels لهذا الجهاز":"كود RePixels جديد";
+  $("keyFor").textContent=p?`للجهاز ${p.machine||""} (${p.pc_code||""}) — يتفعّل مباشرة عند فتح البرنامج.`:"غير مرتبط بجهاز: يكتبه الشخص في البرنامج.";
+  $("kLabel").value=p?(p.machine||""):"";$("kMax").value="1";
+  $("keyDlg").showModal();
+}
+$("view").addEventListener("input",e=>{if(e.target.id!="rpxQ")return;rpxQ=e.target.value;$("rpxList").innerHTML=rpxCards()});
+$("view").addEventListener("click",async e=>{
+  if(e.target.closest("#rpxNew")){rpxKey(null);return}
+  const b=e.target.closest("[data-rpx]");
+  if(b){
+    const pc=b.dataset.pc,act=b.dataset.rpx,p=rpxOf(pc);
+    if(act=="key"){rpxKey(p);return}
+    if(act=="note"){const v=prompt("ملاحظة على هذا الجهاز",p?.note||"");if(v===null)return;await rpc("owner_repixels_note",{p_pc:pc,p_note:v});return}
+    if(act=="reset"){if(!confirm("ترجيع الـ5 صور المجانية لهذا الجهاز؟"))return;await rpc("owner_repixels_reset_free",{p_pc:pc});return}
+    if(act=="permanent"&&!confirm("تفعيل هذا الجهاز بشكل دائم؟"))return;
+    if(act=="blocked"&&!confirm("إيقاف البرنامج على هذا الجهاز؟"))return;
+    await rpc("owner_repixels_grant",{p_pc:pc,p_kind:act,p_note:null});return}
+  const c=e.target.closest("[data-rpxc]");if(!c)return;
+  const id=c.dataset.id,act=c.dataset.rpxc;
+  if(act=="copy"){try{await navigator.clipboard.writeText(c.dataset.code);c.textContent="✓";setTimeout(()=>c.textContent="نسخ",1200)}catch{prompt("انسخ",c.dataset.code)}return}
+  if(act=="stop"||act=="resume")await rpc("owner_repixels_set",{p_id:id,p_status:act=="stop"?"revoked":"active"});
+  if(act=="unlink"){if(!confirm("فك الكود عن هذا الجهاز؟"))return;await rpc("owner_repixels_unlink",{p_id:id,p_pc:c.dataset.pc})}
+  if(act=="del"){if(!confirm("حذف الكود نهائياً؟ الأجهزة اللي فعّلته ترجع لحالتها قبل الكود."))return;await rpc("owner_repixels_delete",{p_id:id})}
 });
 
 // ---------- BGX wallpapers: the online gallery and the defaults every PC gets ----------
