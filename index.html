@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0D0D0F">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#F4F6F9">
+<meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -13,31 +13,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0D0D0F;--card:rgba(28,28,32,.72);--solid:#17171A;--line:#26262B;--soft:#1E1E22;--ink:#EDEDF0;--muted:#8E8E96;--faint:#6A6A72;--blue:#C9D1DA;--blue2:#3A4450;--steel:#4E5A66;--amber:#E0A458;--red:#E8746C;--redbg:rgba(232,116,108,.07);--redline:rgba(232,116,108,.45);--glass:blur(18px) saturate(1.2)}
+:root{--bg:#F4F6F9;--card:#FFFFFF;--solid:#FFFFFF;--line:#E1E6ED;--soft:#EDF0F4;--ink:#1C2330;--muted:#5A6472;--faint:#67717F;--blue:#2F5D8A;--blue2:#BCCADA;--steel:#2F5D8A;--amber:#94600F;--red:#C2443B;--redbg:rgba(194,68,59,.05);--redline:rgba(194,68,59,.45);--glass:none}
+.panel,.app,.card,.totals div,.svc:not(.compact),.tbl,.sum div,header.topbar{box-shadow:0 1px 2px rgba(28,40,60,.05),0 4px 14px rgba(28,40,60,.04)}
 *{box-sizing:border-box}
-html,body{margin:0;color:var(--ink);font:15px/1.6 "Readex Pro",system-ui,sans-serif}
-html{min-height:100%;background:#0D0D0F}
+html,body{margin:0;color:var(--ink);font:15px/1.6 "Readex Pro",system-ui,sans-serif;overflow-wrap:break-word}
+#view{min-width:0}
+html{min-height:100%;background:#F4F6F9}
 body{min-height:100vh;background:transparent}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-  radial-gradient(1200px 700px at 85% -10%,rgba(78,90,102,.38),transparent 60%),
-  radial-gradient(900px 600px at -10% 110%,rgba(58,68,80,.35),transparent 60%),
-  linear-gradient(160deg,#0B0B0D 0%,#121318 55%,#0B0B0D 100%)}
+  radial-gradient(1200px 700px at 85% -10%,rgba(120,155,200,.16),transparent 60%),
+  radial-gradient(900px 600px at -10% 110%,rgba(140,160,190,.14),transparent 60%),
+  linear-gradient(160deg,#F6F7FA 0%,#EFF2F6 55%,#F6F7FA 100%)}
 [hidden]{display:none!important}
 a{color:var(--blue);text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-::selection{background:rgba(201,209,218,.3)}
-.btn{height:38px;padding:0 16px;border-radius:5px;border:1px solid #34343A;background:rgba(38,38,43,.7);font-size:14px;font-weight:500;white-space:nowrap;color:var(--ink);transition:background .15s,border-color .15s}
-.btn:hover{background:rgba(52,52,58,.85);border-color:#4A4A52}
+::selection{background:rgba(47,93,138,.18)}
+.btn{height:38px;padding:0 16px;border-radius:5px;border:1px solid #D3DAE3;background:#FFFFFF;font-size:14px;font-weight:500;white-space:nowrap;color:var(--ink);transition:background .15s,border-color .15s}
+.btn:hover{background:#F0F3F7;border-color:#A9B4C2}
 .btn.primary{background:var(--steel);border-color:var(--steel);color:#fff}
-.btn.primary:hover{background:#5D6B79}
+.btn.primary:hover{background:#264D73}
 .btn.danger{border-color:var(--redline);color:var(--red)}
 .btn.sm{height:32px;font-size:13px;padding:0 12px}
 .link{border:0;background:none;color:var(--blue);font-size:13px;padding:0}
-input,select,textarea{background:rgba(13,13,15,.75);border:1px solid #34343A;border-radius:5px;padding:9px 12px;width:100%;color:var(--ink)}
+input,select,textarea{background:rgba(240,243,247,.75);border:1px solid #D3DAE3;border-radius:5px;padding:9px 12px;width:100%;color:var(--ink)}
 input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:0}
-select option{background:#17171A}
+select option{background:#FFFFFF}
 label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
 .muted{color:var(--muted)}.faint{color:var(--faint)}
 .err{color:var(--red);min-height:1.2em;font-size:13px}
@@ -62,7 +64,7 @@ header.topbar h1 a{color:inherit}
 .crumb{font-size:13px;color:var(--muted);margin-bottom:6px;display:inline-block}
 h2{font-size:26px;font-weight:600;margin:0}
 h3{font-size:16px;font-weight:600;margin:0}
-.lead{font-size:18px;font-weight:300;line-height:1.7;margin:8px 0 22px;max-width:900px;color:#C8C8CE}
+.lead{font-size:18px;font-weight:300;line-height:1.7;margin:8px 0 22px;max-width:900px;color:#3A4350}
 .lead b{font-weight:600;color:var(--ink)}
 .panel{background:var(--card);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border:1px solid var(--line);border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
 .panel .sub{margin:-6px 0 0;font-size:13px;color:var(--muted)}
@@ -75,25 +77,27 @@ h3{font-size:16px;font-weight:600;margin:0}
 .totals span{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
 /* status shapes: filled = active, hollow = inactive, square = stopped */
 .dot{display:inline-block;width:9px;height:9px;flex:none}
-.dot.a{border-radius:2px;background:#7FD3A5}
+.dot.a{border-radius:2px;background:#2E9E68}
 .dot.i{border-radius:2px;border:2px solid var(--faint)}
 .dot.s{background:var(--red)}
 /* app cards */
 .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px}
 .app{background:var(--card);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;gap:16px;color:var(--ink);text-align:start;cursor:pointer;transition:border-color .15s,background .15s}
-.app:hover{border-color:#4A4A52;background:rgba(36,36,41,.8)}
-.logo{width:132px;flex:none;border-radius:6px;background:rgba(13,13,15,.6);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:10px;min-height:76px}
+.app:hover{border-color:#A9B4C2;background:#FAFBFD}
+.logo{width:132px;flex:none;border-radius:6px;background:rgba(240,243,247,.6);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:10px;min-height:76px}
 .logo img{max-width:100%;max-height:48px;object-fit:contain}
+/* logos drawn in white need a dark tile on the light theme */
+.logo:has(img[src*="bgx"]){background:#1C2330;border-color:#1C2330}
 .logo span{font-size:16px;font-weight:600;color:var(--ink);text-align:center;line-height:1.2;letter-spacing:.5px}
 .app .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
 .app .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .app .hd b{font-size:16px;font-weight:600;display:block}
 .app .hd small{font-size:12.5px;color:var(--muted)}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.trio div{background:rgba(13,13,15,.55);border:1px solid var(--soft);border-radius:5px;padding:8px 10px}
+.trio div{background:rgba(240,243,247,.55);border:1px solid var(--soft);border-radius:5px;padding:8px 10px}
 .trio b{display:block;font-size:19px;font-weight:600;line-height:1.2}
 .trio span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
-.offline{border:1px dashed #34343A;border-radius:5px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.offline{border:1px dashed #D3DAE3;border-radius:5px;padding:10px 12px;font-size:13px;color:var(--muted)}
 /* app page */
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 .top .logo{width:150px;min-height:70px;position:relative}
@@ -104,7 +108,7 @@ h3{font-size:16px;font-weight:600;margin:0}
 .yax{display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:var(--faint);padding-bottom:38px;min-width:16px;text-align:left}
 .plot{flex:1;position:relative;height:210px}
 .grid{position:absolute;inset:0 0 38px 0;display:flex;flex-direction:column;justify-content:space-between}
-.grid i{display:block;border-top:1px dashed #2C2C31}
+.grid i{display:block;border-top:1px dashed #DFE4EA}
 .bars{position:absolute;inset:0;display:flex;gap:5px;align-items:flex-end}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .bar b{font-size:12px;font-weight:600;margin-bottom:3px}
@@ -123,18 +127,20 @@ h3{font-size:16px;font-weight:600;margin:0}
 .svc .nm span{font-size:12.5px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .cos{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.co{border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px;background:rgba(13,13,15,.5)}
+.co{border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px;background:rgba(240,243,247,.5)}
 .co.off{opacity:.55}
-.co .r{display:flex;align-items:center;gap:8px;justify-content:space-between}
-.code{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border-radius:4px;border:1px solid #34343A;background:rgba(13,13,15,.6);font-family:ui-monospace,Consolas,monospace;font-size:14px;letter-spacing:.14em;direction:ltr}
+.co .r{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.co .r>div:first-child{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.co .r>.chip{flex:none}
+.code{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border-radius:4px;border:1px solid #D3DAE3;background:rgba(240,243,247,.6);font-family:ui-monospace,Consolas,monospace;font-size:14px;letter-spacing:.14em;direction:ltr}
 .code.off{opacity:.55}.code.off b{text-decoration:line-through}.code b{font-weight:600}
 .code button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:12px;padding:2px 4px;letter-spacing:0;font-family:inherit}
 .code button:hover{color:var(--ink)}
-.chip{height:22px;padding:0 8px;border-radius:4px;border:1px solid #34343A;background:rgba(13,13,15,.6);font-size:11.5px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip{height:22px;padding:0 8px;border-radius:4px;border:1px solid #D3DAE3;background:rgba(240,243,247,.6);font-size:11.5px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .mid{display:flex;flex-direction:column;gap:7px}
 .use{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);gap:8px}
 .use b{color:var(--ink);font-weight:600}
-.track{position:relative;height:10px;background:#1E1E22;border-radius:2px}
+.track{position:relative;height:10px;background:#E9EDF2;border-radius:2px}
 .track i{position:absolute;top:0;bottom:0;right:0;border-radius:2px}
 .track .t{position:absolute;top:-5px;width:3px;height:20px;background:var(--ink);border-radius:1px}
 .ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint)}
@@ -150,23 +156,23 @@ h3{font-size:16px;font-weight:600;margin:0}
 .grp h3 small{font-size:13px;font-weight:400;color:var(--muted);margin-inline-start:8px}
 /* accounts */
 .accs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.acc{border:1px solid var(--line);border-radius:6px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;text-align:start;background:rgba(13,13,15,.5);cursor:pointer;color:var(--ink)}
-.acc:hover{border-color:#4A4A52}
+.acc{border:1px solid var(--line);border-radius:6px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;text-align:start;background:rgba(240,243,247,.5);cursor:pointer;color:var(--ink)}
+.acc:hover{border-color:#A9B4C2}
 .acc .r{display:flex;justify-content:space-between;gap:8px}
 .acc b{font-size:14.5px;font-weight:600}
 /* devices */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
-.flt{height:34px;padding:0 14px;border-radius:5px;border:1px solid #34343A;background:rgba(28,28,32,.7);font-size:13.5px;display:flex;align-items:center;gap:7px;color:var(--ink)}
-.flt.on{background:var(--ink);border-color:var(--ink);color:#0D0D0F}
+.flt{height:34px;padding:0 14px;border-radius:5px;border:1px solid #D3DAE3;background:#FFFFFF;font-size:13.5px;display:flex;align-items:center;gap:7px;color:var(--ink)}
+.flt.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .card{background:var(--card);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px;text-align:start;color:var(--ink);font-size:14px;cursor:pointer;transition:border-color .15s}
-.card:hover{border-color:#4A4A52}
+.card:hover{border-color:#A9B4C2}
 .card.stopped{border-color:var(--redline)}
 .ch{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .ch b{font-size:16px;font-weight:600;display:block}
 .ch small{font-size:12px;color:var(--muted)}
-.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 10px;border-radius:4px;background:rgba(13,13,15,.6);border:1px solid #2C2C31;white-space:nowrap}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:5px;background:rgba(13,13,15,.45)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 10px;border-radius:4px;background:rgba(240,243,247,.6);border:1px solid #DFE4EA;white-space:nowrap}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:5px;background:rgba(240,243,247,.45)}
 .nums div{padding:9px 4px;text-align:center}
 .nums div+div{border-inline-start:1px solid var(--line)}
 .nums b{display:block;font-size:15px;font-weight:600}
@@ -177,10 +183,11 @@ h3{font-size:16px;font-weight:600;margin:0}
 .more{font-size:12.5px;color:var(--blue);font-weight:500}
 /* BGX: PCs and their licenses */
 .keys{display:flex;flex-direction:column;gap:6px}
-.krow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:5px;padding:8px 10px;background:rgba(13,13,15,.45)}
+.krow>div:first-child{flex:1 1 200px}
+.krow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:5px;padding:8px 10px;background:rgba(240,243,247,.45)}
 .krow.off{opacity:.55}
 .gals{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:10px}
-.gal{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:rgba(13,13,15,.5);display:flex;flex-direction:column}
+.gal{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:rgba(240,243,247,.5);display:flex;flex-direction:column}
 .gal.off{opacity:.5}
 .gal .th{aspect-ratio:16/9;background:#111 center/cover no-repeat;position:relative}
 .gal .th .tag{position:absolute;top:8px;inset-inline-start:8px}
@@ -189,25 +196,26 @@ h3{font-size:16px;font-weight:600;margin:0}
 .gal .acts3{display:flex;gap:6px;flex-wrap:wrap}
 .galh{margin:18px 0 0;font-size:15px;font-weight:600}
 .pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.pc{border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px;background:rgba(13,13,15,.5)}
+.pc{border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px;background:rgba(240,243,247,.5)}
 .pc .r{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.pc .r>div{min-width:0}.pc .r>.lic{flex:none}
 .pc b{font-size:15px;font-weight:600}
-.lic{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 9px;border-radius:4px;border:1px solid #34343A;white-space:nowrap}
-.lic.pro{background:rgba(127,211,165,.1);border-color:rgba(127,211,165,.4);color:#9FE0BD}
-.lic.trial{background:rgba(224,164,88,.1);border-color:rgba(224,164,88,.4);color:#EBC08A}
-.lic.free{background:rgba(13,13,15,.6);color:var(--muted)}
+.lic{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 9px;border-radius:4px;border:1px solid #D3DAE3;white-space:nowrap}
+.lic.pro{background:rgba(46,158,104,.08);border-color:rgba(46,158,104,.35);color:#1D7048}
+.lic.trial{background:rgba(176,112,20,.1);border-color:rgba(176,112,20,.4);color:#86560C}
+.lic.free{background:rgba(240,243,247,.6);color:var(--muted)}
 .lic.blocked{background:var(--redbg);border-color:var(--redline);color:var(--red)}
 .pc .acts2{display:flex;flex-wrap:wrap;gap:6px}
 /* dialogs */
-dialog{border:1px solid var(--line);border-radius:8px;padding:0;width:min(560px,94vw);color:var(--ink);background:rgba(23,23,26,.92);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog{border:1px solid var(--line);border-radius:8px;padding:0;width:min(560px,94vw);color:var(--ink);background:#FFFFFF;backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);box-shadow:0 30px 80px rgba(28,40,60,.18)}
 dialog.wide{width:min(780px,94vw)}
-dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+dialog::backdrop{background:rgba(28,35,48,.32);backdrop-filter:blur(3px)}
 .dlg{padding:22px 24px;display:flex;flex-direction:column;gap:14px}
 .dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .dh h3{font-size:20px}
-.x{width:36px;height:36px;border-radius:5px;border:1px solid #34343A;background:rgba(38,38,43,.7);font-size:15px;flex:none;color:var(--ink)}
+.x{width:36px;height:36px;border-radius:5px;border:1px solid #D3DAE3;background:#FFFFFF;font-size:15px;flex:none;color:var(--ink)}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.box{border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:rgba(13,13,15,.45)}
+.box{border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:rgba(240,243,247,.45)}
 .box h4{margin:0 0 2px;font-size:14px;font-weight:600}
 .kv{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
 .kv span:first-child{color:var(--muted)}
@@ -222,16 +230,48 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .check{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
 .check input{width:auto}
-.empty{padding:36px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed #34343A;border-radius:8px}
+/* app tabs + attention list */
+.tabs{display:flex;gap:2px;flex-wrap:wrap;margin:22px 0 4px;border-bottom:1px solid var(--line)}
+.tabs a{white-space:nowrap;padding:10px 16px;color:var(--muted);font-size:14.5px;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:8px}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.tabs .n{font-size:11px;font-weight:600;padding:0 7px;border-radius:10px;background:rgba(176,112,20,.15);color:var(--amber)}
+.att{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);color:var(--ink);font-size:14px}
+.att:hover{color:var(--blue)}
+.att small{margin-inline-start:auto;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.dot.w{border-radius:2px;background:var(--amber)}
+.warnchip{font-size:12px;color:var(--amber)}
+/* devices table */
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:start;font-weight:500;font-size:12.5px;color:var(--muted);padding:0;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th button{all:unset;cursor:pointer;display:flex;align-items:center;gap:4px;padding:11px 14px}
+.tbl th button:hover,.tbl th.on button{color:var(--ink)}
+.tbl th button:focus-visible{outline:2px solid var(--blue)}
+.tbl td{padding:11px 14px;border-top:1px solid var(--line);white-space:nowrap}
+.tbl tbody tr{cursor:pointer}
+.tbl tbody tr:hover{background:rgba(47,93,138,.045)}
+.tbl tbody tr.stopped td:first-child{box-shadow:inset -3px 0 var(--red)}
+.tbl td.nm{white-space:normal;min-width:150px;max-width:320px}
+.tbl .nm b{display:block;font-weight:600;line-height:1.4}
+.tbl .nm small{font-size:12px;color:var(--muted)}
+.tbl .bad{color:var(--red);font-weight:600}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:12px 0 14px}
+.bar2 .filters{margin:0}
+.bar2 input{max-width:300px}
+@media(max-width:760px){.tbl .opt{display:none}.tbl td,.tbl th button{padding:10px 8px}.tbl td.nm{min-width:0;max-width:none;width:100%}.tbl table{min-width:0}}
+.empty{padding:36px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed #D3DAE3;border-radius:8px}
 @media(max-width:860px){.two,.mg,.row2{grid-template-columns:1fr}.totals{grid-template-columns:repeat(2,1fr)}.apps{grid-template-columns:1fr}.svc{grid-template-columns:1fr}.svc .left{text-align:start}}
-@media(max-width:520px){.app{flex-direction:column}.logo{width:100%}}
+@media(max-width:620px){.tabs a{padding:9px 12px;font-size:14px}
+  .bars .bar:nth-child(-n+7){display:none}.bar small span+span{display:none}}
+@media(max-width:520px){.hide-sm{display:none}header.topbar h1{white-space:nowrap;min-width:0}.app{flex-direction:column}.logo{width:100%}header.topbar .brand small{display:none}header.topbar h1{font-size:15px}header.topbar .btn{padding:0 10px}}
 @media(display-mode:standalone){header.topbar{top:8px}}
 </style>
 </head>
 <body>
 
 <section class="auth" id="login" hidden>
-  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#1E1E22"/><rect x="11" y="11" width="19" height="19" rx="2" fill="#4E5A66"/><rect x="34" y="11" width="19" height="19" rx="2" fill="#8C99A6"/><rect x="11" y="34" width="19" height="19" rx="2" fill="#8C99A6"/><rect x="34" y="34" width="19" height="19" rx="2" fill="#EDEDF0"/></svg><div><b>مركز التحكم</b><small>MD SYSTEMS · CONTROL</small></div></div>
+  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#1C2330"/><rect x="11" y="11" width="19" height="19" rx="2" fill="#4E5A66"/><rect x="34" y="11" width="19" height="19" rx="2" fill="#8C99A6"/><rect x="11" y="34" width="19" height="19" rx="2" fill="#8C99A6"/><rect x="34" y="34" width="19" height="19" rx="2" fill="#EDEDF0"/></svg><div><b>مركز التحكم</b><small>MD SYSTEMS · CONTROL</small></div></div>
   <p class="muted" style="margin:0;text-align:center">منصة برامج ENG-MD-HUB</p>
   <input id="email" type="email" autocomplete="username" placeholder="البريد" dir="ltr">
   <input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور" dir="ltr">
@@ -240,7 +280,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
 </section>
 
 <section class="auth" id="mfa" hidden>
-  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#1E1E22"/><rect x="11" y="11" width="19" height="19" rx="2" fill="#4E5A66"/><rect x="34" y="11" width="19" height="19" rx="2" fill="#8C99A6"/><rect x="11" y="34" width="19" height="19" rx="2" fill="#8C99A6"/><rect x="34" y="34" width="19" height="19" rx="2" fill="#EDEDF0"/></svg></div>
+  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#1C2330"/><rect x="11" y="11" width="19" height="19" rx="2" fill="#4E5A66"/><rect x="34" y="11" width="19" height="19" rx="2" fill="#8C99A6"/><rect x="11" y="34" width="19" height="19" rx="2" fill="#8C99A6"/><rect x="34" y="34" width="19" height="19" rx="2" fill="#EDEDF0"/></svg></div>
   <h1 id="mfaTitle"></h1>
   <p class="muted" id="mfaHelp" style="margin:0;text-align:center"></p>
   <img id="mfaQr" alt="رمز QR" hidden>
@@ -253,8 +293,8 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
 
 <div class="wrap" id="app" hidden>
   <header class="topbar">
-    <h1><a href="#/" class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#1E1E22"/><rect x="11" y="11" width="19" height="19" rx="2" fill="#4E5A66"/><rect x="34" y="11" width="19" height="19" rx="2" fill="#8C99A6"/><rect x="11" y="34" width="19" height="19" rx="2" fill="#8C99A6"/><rect x="34" y="34" width="19" height="19" rx="2" fill="#EDEDF0"/></svg><span><b>مركز التحكم</b><small>MD SYSTEMS · CONTROL</small></span></a></h1>
-    <a class="btn" href="#/services" style="display:flex;align-items:center;color:var(--ink)">الخدمات والحدود</a>
+    <h1><a href="#/" class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#1C2330"/><rect x="11" y="11" width="19" height="19" rx="2" fill="#4E5A66"/><rect x="34" y="11" width="19" height="19" rx="2" fill="#8C99A6"/><rect x="11" y="34" width="19" height="19" rx="2" fill="#8C99A6"/><rect x="34" y="34" width="19" height="19" rx="2" fill="#EDEDF0"/></svg><span><b>مركز التحكم</b><small>MD SYSTEMS · CONTROL</small></span></a></h1>
+    <a class="btn" href="#/services" style="display:flex;align-items:center;color:var(--ink)">الخدمات<span class="hide-sm">&nbsp;والحدود</span></a>
     <button class="btn" id="refresh" title="تحديث" aria-label="تحديث">⟳</button>
     <button class="btn" id="menuBtn" aria-label="القائمة">⋯</button>
   </header>
@@ -491,9 +531,23 @@ function svcRow(v,compact){
 const LVO={danger:0,warn:1,ok:2};
 
 // ---------- views ----------
+// Activation codes that end within 14 days (or ended in the last 7), across every app that has codes.
+const CODE_SOURCES=[["coachpad","cpCodes"],["wallfit","bgxCodes"],["repixels","rpxCodes"]];
+function expiring(app){
+  const now=Date.now(),out=[];
+  CODE_SOURCES.forEach(([id,k])=>{if(app&&app!=id)return;(D[k]||[]).forEach(c=>{
+    if(c.status!="active"||!c.expires_at)return;const t=new Date(c.expires_at).getTime();
+    if(t<now+14*DAY&&t>now-7*DAY)out.push({app:id,label:c.label||"بدون اسم",t,left:Math.ceil((t-now)/DAY)})})});
+  return out.sort((a,b)=>a.t-b.t);
+}
+function attRow(href,lv,text,where){return `<a class="att" href="${href}">${dot(lv)}<span>${text}</span><small>${esc(where)}</small></a>`}
 function viewHome(){
   const online=D.devices,c=counts(online);
   const svcs=D.services.map(svcView),bad=svcs.filter(v=>v.lv!="ok").sort((a,b)=>LVO[a.lv]-LVO[b.lv]);
+  const att=[
+    ...D.apps.filter(a=>a.online&&a.state=="stopped").map(a=>attRow(`#/app/${encodeURIComponent(a.id)}`,"s","التطبيق موقوف للجميع",a.name)),
+    ...expiring().map(x=>attRow(`#/app/${encodeURIComponent(x.app)}/lic`,x.left<=3?"s":"w",x.left<=0?`رمز «${esc(x.label)}» انتهى`:`رمز «${esc(x.label)}» ينتهي بعد ${daysAr(x.left)}`,appName(x.app)))
+  ];
   const cards=D.apps.map(a=>{
     const list=D.devices.filter(d=>d.app_id==a.id),k=counts(list);
     const last=list.reduce((m,d)=>!m||d.last_seen>m?d.last_seen:m,null);
@@ -502,6 +556,7 @@ function viewHome(){
     return `<a class="app" href="#/app/${encodeURIComponent(a.id)}">${logoBox(a)}
       <div class="body"><div class="hd"><div><b>${esc(a.name)}</b><small>${esc(plat)}${ver?` · <span class="ltr">v${esc(ver)}</span>`:""}${a.state=="stopped"?` · ${dot("s")} موقوف`:""}</small></div>
       <small>${a.online?(list.length?ago(last):"لا أجهزة بعد"):"بدون إنترنت"}</small></div>
+      ${expiring(a.id).length?`<span class="warnchip">${dot("w")} ${fmt(expiring(a.id).length)} رمز ينتهي قريباً</span>`:""}
       ${a.online?`<div class="trio"><div><b>${fmt(k.a)}</b><span>${dot("a")}نشط</span></div><div><b>${fmt(k.i)}</b><span>${dot("i")}غير نشط</span></div><div><b>${fmt(k.s)}</b><span>${dot("s")}موقوف</span></div></div>`
         :`<div class="offline">برنامج لا يتصل بالإنترنت. تظهر هنا معلوماته وحساباته فقط.</div>`}
       </div></a>`}).join("");
@@ -512,7 +567,7 @@ function viewHome(){
     <div><b>${fmt(c.i)}</b><span>${dot("i")}غير نشطة (+${IDLE_DAYS} يوماً)</span></div>
     <div><b>${fmt(c.s)}</b><span>${dot("s")}موقوفة</span></div>
   </div>
-  ${bad.length?`<div class="panel" style="margin-bottom:18px"><div class="ph"><h3>يحتاج انتباهك</h3><a href="#/services">كل الخدمات</a></div>${bad.slice(0,3).map(v=>svcRow(v,true)).join("")}</div>`:""}
+  ${att.length||bad.length?`<div class="panel" style="margin-bottom:18px;gap:0"><div class="ph" style="margin-bottom:6px"><h3>يحتاج انتباهك</h3><a href="#/services">كل الخدمات</a></div>${att.slice(0,6).join("")}${bad.slice(0,3).map(v=>svcRow(v,true)).join("")}</div>`:""}
   <div class="apps">${cards||`<div class="empty">لا توجد برامج بعد.</div>`}</div>`;
 }
 
@@ -541,31 +596,76 @@ function deviceCard(d){
     <div class="meta"><div><span>النظام</span>Android ${esc(d.android_version||"-")}</div><div><span>الإصدار</span><span class="ltr" style="color:var(--ink)">${esc(d.app_version||"-")}</span></div><div><span>الأخطاء</span>${fmt(d.error_count)}</div></div>
     <span class="more">عرض التفاصيل</span></button>`;
 }
-function viewApp(id){
+// Devices as one sortable table (cards stay for BGX/RePixels PCs, which carry licence actions).
+let devSort={k:"last",dir:-1},devQ="";
+const devName=d=>d.label||d.device_model||"جهاز";
+const devOs=d=>isWin(d)?`Windows ${d.android_version||""}`.trim():d.android_version?`Android ${d.android_version}`:"-";
+const devTime=d=>Number(d.total_seconds||d.read_seconds||0);
+const SORT={name:d=>devName(d).toLowerCase(),state:d=>({s:0,a:1,i:2})[stateOf(d)],last:d=>new Date(d.last_seen||0).getTime(),
+  ver:d=>(d.app_version||"").split(".").map(x=>x.padStart(5,"0")).join("."),os:d=>devOs(d),opens:d=>Number(d.open_count||0),time:devTime,errs:d=>Number(d.error_count||0)};
+function devRows(list){
+  const q=devQ.trim().toLowerCase(),key=SORT[devSort.k]||SORT.last;
+  const rows=list.filter(d=>(filter=="all"||stateOf(d)==filter)&&(!q||[devName(d),d.device_model,d.app_version,d.install_id].some(x=>String(x||"").toLowerCase().includes(q))))
+    .sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*devSort.dir});
+  if(!rows.length)return `<tr><td colspan="8" class="muted" style="text-align:center;padding:28px">لا أجهزة هنا.</td></tr>`;
+  return rows.map(d=>{const s=stateOf(d);return `<tr class="${s=="s"?"stopped":""}" data-dev="${esc(d.install_id)}" tabindex="0">
+    <td class="nm"><b>${esc(devName(d))}</b><small class="ltr">${esc(d.install_id.slice(0,8))}</small></td>
+    <td><span class="st">${dot(s)}${STATE_AR[s]}</span></td>
+    <td>${ago(d.last_seen)}</td>
+    <td class="opt ltr">${esc(d.app_version||"-")}</td>
+    <td class="opt">${esc(devOs(d))}</td>
+    <td class="opt">${fmt(d.open_count)}</td>
+    <td class="opt">${dur(devTime(d))}</td>
+    <td class="${Number(d.error_count)>0?"bad":"muted"}">${fmt(d.error_count)}</td></tr>`}).join("");
+}
+$("view").addEventListener("input",e=>{if(e.target.id!="devQ")return;devQ=e.target.value;$("devRows").innerHTML=devRows(D.devices.filter(d=>d.app_id==curApp()))});
+$("view").addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.matches("tr[data-dev]"))deviceDetails(e.target.dataset.dev)});
+
+function viewApp(id,tab){
   const a=D.apps.find(x=>x.id==id);if(!a)return `<div class="empty">البرنامج غير موجود.</div>`;
   const list=D.devices.filter(d=>d.app_id==id),k=counts(list);
   const svcs=D.services.filter(s=>(s.apps||[]).includes(id)).map(svcView).sort((x,y)=>LVO[x.lv]-LVO[y.lv]);
   const accs=D.accounts.filter(x=>x.app_id==id);
+  const bgx=id=="wallfit";       // BGX: its PCs are in «المستخدمون وتراخيصهم» (one card per PC), not listed twice
   const head=`<a class="crumb" href="#/">كل البرامج</a>
   <div class="top"><div style="display:flex;flex-direction:column;align-items:center;gap:4px">${logoBox(a)}<button class="link" id="logoBtn">${a.logo?"تغيير الشعار":"رفع شعار"}</button></div>
     <div class="ttl"><h2>${esc(a.name)}</h2><small>${esc((a.platforms||[]).join("، ")||"-")} · ${a.online?(a.state=="stopped"?`${dot("s")} موقوف للجميع`:"يعمل"):"بدون إنترنت"}${a.note?` · ${esc(a.note)}`:""}</small></div>
     <button class="btn" id="editApp">تعديل</button>
     ${a.online?(a.state=="stopped"?`<button class="btn primary" id="appStop" data-stop="0">استئناف التطبيق للجميع</button>`:`<button class="btn danger" id="appStop" data-stop="1">إيقاف التطبيق للجميع</button>`):""}
   </div>`;
-  const accPanel=`<div class="panel sec"><div class="ph"><h3>الحسابات والبريد المرتبط</h3><button class="btn sm" id="addAcc">إضافة حساب</button></div>
+
+  // Tabs: only the ones this app has. The open tab lives in the address (#/app/<id>/<tab>).
+  const licLabel={stora:"الشركات والرموز",coachpad:"رموز التفعيل",wallfit:"الأجهزة والتراخيص",repixels:"الأجهزة والتراخيص"}[id];
+  const exp=expiring(id).length;
+  const T=[];
+  if(a.online)T.push(["over","نظرة عامة"]);
+  if(licLabel)T.push(["lic",licLabel,exp]);
+  if(bgx)T.push(["gal","الخلفيات"]);
+  if(a.online&&!bgx)T.push(["dev",`المستخدمون والأجهزة <span class="faint">${fmt(list.length)}</span>`]);
+  T.push(["acc",`الحسابات <span class="faint">${fmt(accs.length)}</span>`]);
+  if(!T.some(t=>t[0]==tab))tab=T[0][0];
+  const bar=`<nav class="tabs" aria-label="أقسام البرنامج">${T.map(([key,label,n])=>`<a href="#/app/${encodeURIComponent(id)}/${key}" class="${key==tab?"on":""}"${key==tab?' aria-current="page"':""}>${label}${n?`<span class="n">${fmt(n)}</span>`:""}</a>`).join("")}</nav>`;
+
+  let body="";
+  if(tab=="acc")body=`<div class="panel sec"><div class="ph"><h3>الحسابات والبريد المرتبط</h3><button class="btn sm" id="addAcc">إضافة حساب</button></div>
     <p class="sub">أين سجّلت هذا البرنامج وبأي بريد. لا تُحفظ هنا كلمات مرور.</p>
     ${accs.length?`<div class="accs">${accs.map(x=>`<button class="acc" data-acc="${x.id}"><div class="r"><b>${esc(x.service)}</b><span class="muted" style="font-size:12px">${esc(x.role||"")}</span></div><span class="ltr" style="font-size:13.5px;text-align:start">${esc(x.email||"-")}</span><span class="faint" style="font-size:12px">${esc(x.note||"")}</span></button>`).join("")}</div>`:`<span class="muted">لا حسابات مسجّلة بعد.</span>`}</div>`;
-  const coPanel=id=="stora"?storaPanel():id=="coachpad"?coachpadPanel():id=="wallfit"?bgxPanel()+galPanel():id=="repixels"?rpxPanel():"";
-  if(!a.online)return head+coPanel+accPanel;
-  const bgx=id=="wallfit";       // BGX: its PCs are in «المستخدمون وتراخيصهم» (one card per PC), not listed twice
-  const days=dailyActive(list.map(d=>d.install_id)),todayN=days.at(-1).n;
-  const top=Math.max(2,Math.ceil(Math.max(...days.map(x=>x.n))/2)*2);
-  const chart=days.map(x=>`<div class="bar ${x.today?"today":""}" title="${x.d}: ${x.n} أجهزة"><b>${x.n}</b><i style="height:${Math.round(168*x.n/top)}px"></i><small><span>${x.wd}</span><span>${x.d}</span></small></div>`).join("");
-  const near=svcs.filter(v=>v.s.auto!="keepalive").map(v=>v.big).filter(b=>/^\d+$/.test(b)).map(Number).sort((p,q)=>p-q)[0];
-  const shown=list.filter(d=>filter=="all"||stateOf(d)==filter);
-  const pill=(f,label,s)=>`<button class="flt ${filter==f?"on":""}" data-filter="${f}">${s?dot(s):""}${label}</button>`;
-  return head+`
-  <p class="lead">اليوم فتح التطبيق <b>${fmt(todayN)} ${todayN==1?"جهاز":"أجهزة"}</b> من أصل <b>${fmt(list.length)}</b>${near!=null?`، وأقرب تجديد لخدمة يعتمد عليها بعد <b>${daysAr(near)}</b>`:""}.</p>
+  else if(tab=="lic")body=id=="stora"?storaPanel():id=="coachpad"?coachpadPanel():id=="wallfit"?bgxPanel():rpxPanel();
+  else if(tab=="gal")body=galPanel();
+  else if(tab=="dev"){
+    const pill=(f,label,s)=>`<button class="flt ${filter==f?"on":""}" data-filter="${f}">${s?dot(s):""}${label}</button>`;
+    const th=(key,label,opt)=>`<th class="${opt?"opt ":""}${devSort.k==key?"on":""}" aria-sort="${devSort.k==key?(devSort.dir>0?"ascending":"descending"):"none"}"><button data-sort="${key}">${label}${devSort.k==key?(devSort.dir>0?" ↑":" ↓"):""}</button></th>`;
+    body=`<div class="sec"><div class="bar2"><div class="filters">${pill("all",`الكل (${fmt(list.length)})`)}${pill("a",`نشط (${fmt(k.a)})`,"a")}${pill("i",`غير نشط (${fmt(k.i)})`,"i")}${pill("s",`موقوف (${fmt(k.s)})`,"s")}</div>
+    <input id="devQ" placeholder="ابحث باسم الجهاز أو الموديل أو الإصدار" aria-label="بحث في الأجهزة" value="${esc(devQ)}"></div>
+    <div class="tbl"><table><thead><tr>${th("name","الجهاز")}${th("state","الحالة")}${th("last","آخر ظهور")}${th("ver","الإصدار",1)}${th("os","النظام",1)}${th("opens","مرات الفتح",1)}${th("time","مدة الاستخدام",1)}${th("errs","الأخطاء")}</tr></thead>
+    <tbody id="devRows">${devRows(list)}</tbody></table></div>
+    <p class="faint" style="font-size:12.5px;margin:8px 0 0">اضغط أي صف لفتح تفاصيل الجهاز وإيقافه أو تسميته. اضغط عنوان العمود للترتيب.</p></div>`;
+  }else{
+    const days=dailyActive(list.map(d=>d.install_id)),todayN=days.at(-1).n;
+    const top=Math.max(2,Math.ceil(Math.max(...days.map(x=>x.n))/2)*2);
+    const chart=days.map(x=>`<div class="bar ${x.today?"today":""}" title="${x.d}: ${x.n} أجهزة"><b>${x.n}</b><i style="height:${Math.round(168*x.n/top)}px"></i><small><span>${x.wd}</span><span>${x.d}</span></small></div>`).join("");
+    const near=svcs.filter(v=>v.s.auto!="keepalive").map(v=>v.big).filter(b=>/^\d+$/.test(b)).map(Number).sort((p,q)=>p-q)[0];
+    body=`<p class="lead">اليوم فتح التطبيق <b>${fmt(todayN)} ${todayN==1?"جهاز":"أجهزة"}</b> من أصل <b>${fmt(list.length)}</b>${near!=null?`، وأقرب تجديد لخدمة يعتمد عليها بعد <b>${daysAr(near)}</b>`:""}${exp?`، و<b style="color:var(--amber)">${fmt(exp)} رمز</b> ينتهي قريباً`:""}.</p>
   <div class="two">
     <div class="panel"><h3>كم جهازاً فتح التطبيق كل يوم؟</h3>
       <p class="sub">كل عمود يمثّل يوماً، والرقم فوقه عدد الأجهزة المختلفة التي فتحت التطبيق في ذلك اليوم.</p>
@@ -577,12 +677,9 @@ function viewApp(id){
       <p class="sub">الحدود مشتركة بين كل البرامج التي تستخدم نفس الخدمة.</p>
       ${svcs.length?svcs.map(v=>svcRow(v,true)).join(""):`<span class="muted">لم تُربط خدمات بهذا البرنامج.</span>`}
     </div>
-  </div>
-  ${coPanel}
-  ${accPanel}
-  ${bgx?"":`<div class="sec"><div class="ph"><h3 style="font-size:20px">المستخدمون وأجهزتهم</h3><span class="muted" style="font-size:13px">اضغط أي بطاقة لترى كل التفاصيل.</span></div>
-  <div class="filters">${pill("all",`الكل (${fmt(list.length)})`)}${pill("a",`نشط (${fmt(k.a)})`,"a")}${pill("i",`غير نشط (${fmt(k.i)})`,"i")}${pill("s",`موقوف (${fmt(k.s)})`,"s")}</div>
-  <div class="cards">${shown.map(deviceCard).join("")||`<div class="empty">لا أجهزة في هذا التصنيف.</div>`}</div></div>`}`;
+  </div>`;
+  }
+  return head+bar+body;
 }
 
 // ---------- BGX (Windows): every PC, its license, and paid codes ----------
@@ -1072,17 +1169,19 @@ function deviceDetails(id){
 function route(){
   if($("app").hidden)return;
   const h=location.hash.replace(/^#\/?/,"").split("/");
-  const v=h[0]=="app"?viewApp(decodeURIComponent(h[1]||"")):h[0]=="services"?viewServices():viewHome();
+  const v=h[0]=="app"?viewApp(decodeURIComponent(h[1]||""),h[2]||""):h[0]=="services"?viewServices():viewHome();
   $("view").innerHTML=v;
   if($("devDlg").open&&$("devDlg").dataset.id)deviceDetails($("devDlg").dataset.id);
 }
 const curApp=()=>decodeURIComponent((location.hash.match(/^#\/app\/([^/]+)/)||[])[1]||"");
-addEventListener("hashchange",()=>{filter="all";route();scrollTo(0,0)});
+let lastApp=curApp();
+addEventListener("hashchange",()=>{const same=curApp()&&curApp()==lastApp;if(!same)devQ="";lastApp=curApp();filter="all";route();if(!same)scrollTo(0,0)});
 async function rpc(fn,args){const {error}=await db.rpc(fn,args);if(error){alert("لم تتم العملية: "+error.message);return false}await load();return true}
 
 $("view").addEventListener("click",e=>{
   const t=e.target;
   const f=t.closest("[data-filter]");if(f){filter=f.dataset.filter;route();return}
+  const so=t.closest("[data-sort]");if(so){const k=so.dataset.sort;devSort=devSort.k==k?{k,dir:-devSort.dir}:{k,dir:k=="name"||k=="os"?1:-1};route();return}
   const dv=t.closest("[data-dev]");if(dv){deviceDetails(dv.dataset.dev);return}
   const ac=t.closest("[data-acc]");if(ac){openAcc(D.accounts.find(x=>x.id==ac.dataset.acc));return}
   const sv=t.closest("[data-svc]");if(sv){openSvc(D.services.find(x=>x.id==sv.dataset.svc));return}
