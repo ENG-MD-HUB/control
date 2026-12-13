@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F4F6F9">
 <meta name="color-scheme" content="light">
+<script>try{if(localStorage.getItem("ctl_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -264,6 +265,33 @@ dialog::backdrop{background:rgba(28,35,48,.32);backdrop-filter:blur(3px)}
 @media(max-width:860px){.two,.mg,.row2{grid-template-columns:1fr}.totals{grid-template-columns:repeat(2,1fr)}.apps{grid-template-columns:1fr}.svc{grid-template-columns:1fr}.svc .left{text-align:start}}
 @media(max-width:620px){.tabs a{padding:9px 12px;font-size:14px}
   .bars .bar:nth-child(-n+7){display:none}.bar small span+span{display:none}}
+/* dark theme (optional, toggled from the top bar; the choice is remembered on this device) */
+html[data-theme=dark]{--bg:#0F141B;--card:#171E28;--solid:#171E28;--line:#2A3442;--soft:#222C39;--ink:#E6EAF0;--muted:#A3AEBC;--faint:#8D99A8;--blue:#7FA8D6;--blue2:#3A4B60;--steel:#3F6E9F;--amber:#E0A94A;--red:#EE7A70;--redbg:rgba(238,122,112,.10);--redline:rgba(238,122,112,.5);color-scheme:dark}
+html[data-theme=dark],html[data-theme=dark] body{background:#0F141B}
+html[data-theme=dark] body::before{background:radial-gradient(1200px 700px at 85% -10%,rgba(80,120,170,.16),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(70,100,140,.12),transparent 60%),linear-gradient(160deg,#0E131A 0%,#121922 55%,#0E131A 100%)}
+html[data-theme=dark] .panel,html[data-theme=dark] .app,html[data-theme=dark] .card,html[data-theme=dark] .totals div,html[data-theme=dark] .svc:not(.compact),html[data-theme=dark] .tbl,html[data-theme=dark] .sum div,html[data-theme=dark] header.topbar{box-shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.25)}
+html[data-theme=dark] .btn,html[data-theme=dark] .flt,html[data-theme=dark] .x{background:#1E2733;border-color:#344152}
+html[data-theme=dark] .btn:hover{background:#26313F;border-color:#4A5B70}
+html[data-theme=dark] .btn.primary{background:var(--steel);border-color:var(--steel);color:#fff}
+html[data-theme=dark] .btn.primary:hover{background:#4A7DB0}
+html[data-theme=dark] .flt.on{background:#E6EAF0;border-color:#E6EAF0;color:#0F141B}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:rgba(10,14,20,.55);border-color:#344152}
+html[data-theme=dark] select option{background:#171E28}
+html[data-theme=dark] dialog{background:#171E28;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+html[data-theme=dark] dialog::backdrop{background:rgba(0,0,0,.6)}
+html[data-theme=dark] .app:hover,html[data-theme=dark] .card:hover,html[data-theme=dark] .acc:hover{border-color:#4A5B70;background:#1B2430}
+html[data-theme=dark] .logo,html[data-theme=dark] .trio div,html[data-theme=dark] .co,html[data-theme=dark] .acc,html[data-theme=dark] .nums,html[data-theme=dark] .krow,html[data-theme=dark] .gal,html[data-theme=dark] .pc,html[data-theme=dark] .box,html[data-theme=dark] .code,html[data-theme=dark] .chip,html[data-theme=dark] .st,html[data-theme=dark] .lic.free{background:rgba(255,255,255,.04)}
+html[data-theme=dark] .logo:has(img){background:#E9EDF2;border-color:#E9EDF2}
+html[data-theme=dark] .logo:has(img[src*="bgx"]){background:#1C2330;border-color:#344152}
+html[data-theme=dark] .offline,html[data-theme=dark] .empty,html[data-theme=dark] .code,html[data-theme=dark] .chip,html[data-theme=dark] .lic{border-color:#344152}
+html[data-theme=dark] .track{background:#263140}
+html[data-theme=dark] .grid i{border-top-color:#2A3442}
+html[data-theme=dark] .lead{color:#C3CCD8}
+html[data-theme=dark] .lic.pro{color:#6FD3A0}
+html[data-theme=dark] .lic.trial{color:#E7B25A}
+html[data-theme=dark] .tbl tbody tr:hover{background:rgba(127,168,214,.08)}
+html[data-theme=dark] ::selection{background:rgba(127,168,214,.3)}
+html[data-theme=dark] .auth img{background:#fff}
 @media(max-width:520px){.hide-sm{display:none}header.topbar h1{white-space:nowrap;min-width:0}.app{flex-direction:column}.logo{width:100%}header.topbar .brand small{display:none}header.topbar h1{font-size:15px}header.topbar .btn{padding:0 10px}}
 @media(display-mode:standalone){header.topbar{top:8px}}
 </style>
@@ -296,6 +324,7 @@ dialog::backdrop{background:rgba(28,35,48,.32);backdrop-filter:blur(3px)}
     <h1><a href="#/" class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#1C2330"/><rect x="11" y="11" width="19" height="19" rx="2" fill="#4E5A66"/><rect x="34" y="11" width="19" height="19" rx="2" fill="#8C99A6"/><rect x="11" y="34" width="19" height="19" rx="2" fill="#8C99A6"/><rect x="34" y="34" width="19" height="19" rx="2" fill="#EDEDF0"/></svg><span><b>مركز التحكم</b><small>MD SYSTEMS · CONTROL</small></span></a></h1>
     <a class="btn" href="#/services" style="display:flex;align-items:center;color:var(--ink)">الخدمات<span class="hide-sm">&nbsp;والحدود</span></a>
     <button class="btn" id="refresh" title="تحديث" aria-label="تحديث">⟳</button>
+    <button class="btn" id="themeBtn" title="الوضع الداكن" aria-label="تبديل الوضع الداكن">☾</button>
     <button class="btn" id="menuBtn" aria-label="القائمة">⋯</button>
   </header>
   <main id="view"></main>
@@ -496,12 +525,25 @@ function counts(list){const c={a:0,i:0,s:0};list.forEach(d=>c[stateOf(d)]++);ret
 function logoBox(a,cls=""){return `<div class="logo ${cls}">${a.logo?`<img src="${esc(a.logo)}" alt="شعار ${esc(a.name)}">`:`<span>${esc(a.name)}</span>`}</div>`}
 
 // ---------- services: compute level, fill and time ----------
+function addMonthsUTC(ts,n){const d=new Date(ts),day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+n);const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(day,last));return d.getTime()}
+function rollCycle(start,end,today){
+  // Advance a stale recurring cycle until its end is in the future.
+  // Short cycles (daily/weekly, <=10 days) move by whole cycle lengths; longer ones move by calendar months (original day kept).
+  if(!(end<=today))return{start,end,rolled:false};
+  const len=end-start;
+  if(len>0&&len<=10*DAY){const k=Math.floor((today-end)/len)+1;return{start:start+k*len,end:end+k*len,rolled:true}}
+  let k=1;while(addMonthsUTC(end,k)<=today&&k<1200)k++;
+  return{start:addMonthsUTC(start,k),end:addMonthsUTC(end,k),rolled:true};
+}
 function svcView(s){
   const today=Date.now();
   let used=s.used!=null?Number(s.used):null,max=s.max!=null?Number(s.max):null,unit=s.unit||"";
   let start=s.period_start?new Date(s.period_start).getTime():null,end=s.period_end?new Date(s.period_end).getTime():null;
   if(s.auto=="db_size"&&D.live)used=Math.round(D.live.db_bytes/1048576);
   if(s.auto=="keepalive"&&D.live?.last_beat){start=new Date(D.live.last_beat).getTime();end=start+(max||7)*DAY;}
+  // Recurring (monthly) limits renew by themselves: roll a stale cycle forward instead of showing "expired".
+  let rolled=false;
+  if(s.kind=="usage"&&s.auto!="keepalive"&&start&&end&&end<=today){const r=rollCycle(start,end,today);start=r.start;end=r.end;rolled=r.rolled;if(rolled&&s.auto!="db_size")used=null;}
   const pct=used!=null&&max?Math.min(100,Math.round(100*used/max)):null;
   const timePct=start&&end?Math.max(0,Math.min(100,Math.round(100*(today-start)/(end-start)))):null;
   const daysLeft=end?Math.ceil((end-today)/DAY):null;
@@ -513,7 +555,7 @@ function svcView(s){
   else if((pct!=null&&pct>=70)||(isTime&&daysLeft!=null&&daysLeft<soon[1]))lv="warn";
   const color={danger:"var(--red)",warn:"var(--amber)",ok:"var(--blue)"}[lv];
   const fill=isTime?(timePct??0):(pct??0);
-  const useTxt=isTime?(s.auto=="keepalive"?`آخر نشاط ${ago(start)}`:`${date(start)} ← ${date(end)}`):used!=null?`<b>${num(used)} ${esc(unit)}</b> من ${num(max)} ${esc(unit)}`:`<span class="faint">لم يُسجَّل الاستهلاك بعد</span>`;
+  const useTxt=isTime?(s.auto=="keepalive"?`آخر نشاط ${ago(start)}`:`${date(start)} ← ${date(end)}`):used!=null?`<b>${num(used)} ${esc(unit)}</b> من ${num(max)} ${esc(unit)}`:rolled?`<span class="faint">دورة جديدة · حدّث الاستهلاك</span>`:`<span class="faint">لم يُسجَّل الاستهلاك بعد</span>`;
   const rightTxt=isTime?(timePct!=null?`مضى ${timePct}% من المدة`:""):(pct!=null?`استُهلك ${pct}%`:"");
   let big="—",label=s.kind=="storage"?"لا يتجدد":"";
   if(daysLeft!=null){big=daysLeft<0?"انتهى":String(daysLeft);label=daysLeft<0?"حدّث التاريخ":isTime?(s.auto=="keepalive"?"أيام قبل التوقف":"يوماً للانتهاء"):"يوماً للتجديد"}
@@ -1356,6 +1398,10 @@ $("svcDlg").addEventListener("close",()=>{if($("svcDlg").returnValue!="ok")retur
 $("svcDel").onclick=()=>{if(!confirm("حذف هذه الخدمة من القائمة؟"))return;const id=Number($("svcDlg").dataset.id);$("svcDlg").close();rpc("owner_delete_service",{p_id:id})};
 
 $("refresh").onclick=load;
+(function(){const b=$("themeBtn"),root=document.documentElement,meta=document.querySelector('meta[name="theme-color"]');
+  const paint=()=>{const d=root.dataset.theme==="dark";b.textContent=d?"☀":"☾";b.title=d?"الوضع الفاتح":"الوضع الداكن";if(meta)meta.content=d?"#0F141B":"#F4F6F9"};
+  b.onclick=()=>{const d=root.dataset.theme!=="dark";if(d)root.dataset.theme="dark";else delete root.dataset.theme;try{localStorage.setItem("ctl_theme",d?"dark":"light")}catch(e){}paint()};
+  paint()})();
 
 // ---------- auth + two-step sign-in ----------
 let mfa={mode:null,factorId:null};
