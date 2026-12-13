@@ -812,7 +812,6 @@ $("view").addEventListener("click",async e=>{
     if(act=="note"){const v=prompt("ملاحظة على هذا الجهاز",p?.note||"");if(v===null)return;await rpc("owner_wallfit_grant",{p_install:id,p_kind:p?.license||"auto",p_days:p?.license=="trial"?Math.max(1,Math.ceil((new Date(p.expires_at)-Date.now())/DAY)):null,p_note:v});return}
     if(act=="trial"){const v=prompt("كم يوم ترخيص لهذا الجهاز؟","14");if(v===null)return;const d=Number(v);if(!(d>=1))return;await rpc("owner_wallfit_grant",{p_install:id,p_kind:"trial",p_days:Math.round(d),p_note:null});return}
     if(act=="free"&&!confirm("سحب النسخة الكاملة من هذا الجهاز؟"))return;
-    if(act=="del"){if(!confirm(`حذف الجهاز «${p?.machine||"PC"}» نهائياً مع سجلاته وتفعيلاته؟\nالأكواد نفسها تبقى، ويُفكّ ارتباطها بهذا الجهاز.\nإن شغّل أحدٌ البرنامج عليه مجدداً سيظهر كجهاز جديد.`))return;await rpc("owner_prx_delete_pc",{p_pc:pc});return}
     if(act=="permanent"&&!confirm("إعطاء هذا الجهاز ترخيصاً دائماً؟"))return;
     await rpc("owner_wallfit_grant",{p_install:id,p_kind:act,p_days:null,p_note:null});return}
   const c=e.target.closest("[data-bgxc]");if(!c)return;
@@ -960,6 +959,7 @@ $("view").addEventListener("click",async e=>{
     const pc=b.dataset.pc,act=b.dataset.prx,p=prxOf(pc);
     if(act=="key"){prxKey(p);return}
     if(act=="note"){const v=prompt("ملاحظة على هذا الجهاز",p?.note||"");if(v===null)return;await rpc("owner_prx_note",{p_pc:pc,p_note:v});return}
+    if(act=="del"){if(!confirm(`حذف الجهاز «${p?.machine||"PC"}» نهائياً مع سجلاته وتفعيلاته؟\nالأكواد نفسها تبقى، ويُفكّ ارتباطها بهذا الجهاز.\nإن شغّل أحدٌ البرنامج عليه مجدداً سيظهر كجهاز جديد.`))return;await rpc("owner_prx_delete_pc",{p_pc:pc});return}
     if(act=="permanent"&&!confirm("تفعيل Pro لهذا الجهاز بشكل دائم؟"))return;
     if(act=="blocked"&&!confirm("إيقاف البرنامج على هذا الجهاز؟"))return;
     await rpc("owner_prx_grant",{p_pc:pc,p_kind:act,p_note:null});return}
